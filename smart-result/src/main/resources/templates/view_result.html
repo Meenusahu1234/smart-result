@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartResult - View Result</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        function showResult() {
+          const input = document.getElementById("roll").value;
+          const displayRoll = document.getElementById("displayRoll");
+          const resultBox = document.getElementById("resultSection");
+
+          if (input.trim() !== "") {
+            displayRoll.textContent = input;
+            resultBox.classList.remove("hidden");
+          } else {
+            alert("Please enter a valid roll number.");
+          }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+<!-- Header -->
+<header class="bg-white shadow-md">
+    <div class="container mx-auto flex justify-between items-center p-4">
+        <h1 class="text-2xl font-bold text-blue-600">SmartResult</h1>
+        <nav class="space-x-4 text-gray-700 font-medium">
+            <a href="#" class="hover:text-blue-600">Home</a>
+            <a href="#view" class="hover:text-blue-600">View Result</a>
+            <a href="#contact" class="hover:text-blue-600">Contact</a>
+            <a href="#about" class="hover:text-blue-600">About</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Input Section with Form -->
+<section class="py-16 bg-white" id="view">
+    <div class="container mx-auto px-4 max-w-md text-center">
+        <h2 class="text-3xl font-bold mb-6 text-blue-700">Check Your Result</h2>
+
+        <form th:action="@{/result/view_data}" method="post" class="space-y-4">
+            <input
+                    type="text"
+                    id="roll"
+                    name="rollNumber"
+                    placeholder="Enter Roll Number"
+                    class="w-full border border-gray-300 px-4 py-2 rounded mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+            />
+            <button
+                    type="submit"
+                    class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition"
+            >
+                Get Result
+            </button>
+        </form>
+
+    </div>
+</section>
+
+<!-- Result Section (Initially Hidden) -->
+<section class="py-10 hidden" id="resultSection">
+    <div class="container mx-auto px-4 max-w-3xl bg-white p-6 rounded shadow">
+        <h3 class="text-2xl font-semibold text-blue-700 mb-4">
+            Result for Roll No: <span class="font-mono text-black" id="displayRoll">123456</span>
+        </h3>
+
+        <table class="w-full border text-left">
+            <thead>
+            <tr class="bg-blue-100 text-blue-800">
+                <th class="p-2 border">Subject</th>
+                <th class="p-2 border">Marks</th>
+                <th class="p-2 border">Grade</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td class="p-2 border">Mathematics</td>
+                <td class="p-2 border">92</td>
+                <td class="p-2 border">A</td>
+            </tr>
+            <tr>
+                <td class="p-2 border">Physics</td>
+                <td class="p-2 border">85</td>
+                <td class="p-2 border">B+</td>
+            </tr>
+            <tr>
+                <td class="p-2 border">Chemistry</td>
+                <td class="p-2 border">89</td>
+                <td class="p-2 border">A-</td>
+            </tr>
+            <tr class="font-bold bg-gray-50">
+                <td class="p-2 border">Total</td>
+                <td class="p-2 border">266</td>
+                <td class="p-2 border">A</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="text-right mt-4">
+            <button class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition">
+                Download PDF
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-100 py-6 mt-10">
+    <div class="container mx-auto text-center text-gray-600">
+        <p>© 2025 SmartResult. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

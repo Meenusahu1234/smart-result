@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Success Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-50 min-h-screen flex items-center justify-center">
+
+<div class="bg-white p-8 rounded-2xl shadow-xl max-w-md text-center">
+
+    <!-- Success Icon -->
+    <div class="flex justify-center mb-4">
+        <svg class="w-20 h-20 text-green-500" fill="none" stroke="currentColor" stroke-width="2"
+             viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12l2 2 4-4m5 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+    </div>
+
+    <!-- Message -->
+    <h2 class="text-2xl font-bold text-green-600">Marks Added Successfully!</h2>
+    <p class="text-gray-600 mt-2">Student marks have been saved to the database.</p>
+
+    <!-- Buttons -->
+    <div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+        <a th:href="@{'/add'}" href="/add-student-form"
+           class="bg-green-600 text-white px-6 py-2 rounded-xl hover:bg-green-700 transition">
+            Add Another Student
+        </a>
+
+        <a th:href="@{'/view'}" href="/view-students"
+           class="bg-blue-600 text-white px-6 py-2 rounded-xl hover:bg-blue-700 transition">
+            View Students
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
